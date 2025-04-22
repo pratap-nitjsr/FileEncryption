@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Decrypt file</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body class="page">
+    <div class="card">
+      <h2>Decrypt file</h2>
+      <p>File ID: {{ id }}</p>
+      <p>Metadata:</p>
+      <pre>{{ meta }}</pre>
+
+      <form action="" method="post" enctype="multipart/form-data">
+        <p>Provide one of the following to obtain the symmetric key and decrypt the file:</p>
+        <label>Private key (PEM) for RSA unwrap: <input type="file" name="private"></label><br>
+        <label>Or paste symmetric key (base64):<br>
+          <input type="text" name="sym_key" style="width:100%" placeholder="Base64-encoded key">
+        </label>
+        <div style="margin-top:12px">
+          <button type="submit">Decrypt & Download</button>
+          <a class="btn" href="/files/{{ id }}">Download Encrypted</a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

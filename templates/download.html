@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Encrypted</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body class="page">
+    <div class="card">
+      <h2>File encrypted</h2>
+      <p>File ID: {{ id }}</p>
+      <p>Metadata:</p>
+      <pre>{{ meta }}</pre>
+      <p>Download encrypted file: <a class="btn" href="/files/{{ id }}">Download</a></p>
+      <p>Get key info: <a class="btn" href="/key/{{ id }}">Key (JSON)</a></p>
+      <p>Decrypt &amp; download plaintext: <a class="btn primary" href="/decrypt/{{ id }}">Decrypt</a></p>
+    </div>
+  </body>
+</html>
